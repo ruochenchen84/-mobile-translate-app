@@ -1,0 +1,186 @@
+<view class="page-shell">
+  <view class="card">
+    <view class="pill-row">
+      <view class="pill">AI 语义翻译</view>
+      <view class="pill">拍照翻译</view>
+      <view class="pill">小程序版</view>
+    </view>
+    <view class="title">口袋译桥</view>
+    <view class="subtitle">
+      既能翻文字，也能拍照翻译图片内容，还会额外解释真正意思和可能的歧义。
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-head">
+      <view>
+        <view class="section-tag">Translate</view>
+        <view class="section-title">实时翻译</view>
+      </view>
+      <view class="quick-chip" bindtap="handleLoadDemo">示例</view>
+    </view>
+
+    <view class="tab-row">
+      <view class="tab-button {{mode === 'text' ? 'active' : ''}}" data-mode="text" bindtap="handleSwitchMode">文字翻译</view>
+      <view class="tab-button {{mode === 'image' ? 'active' : ''}}" data-mode="image" bindtap="handleSwitchMode">拍照翻译</view>
+    </view>
+
+    <view class="picker-grid">
+      <view class="field">
+        <view class="field-label">源语言</view>
+        <picker mode="selector" range="{{sourceLanguages}}" range-key="label" value="{{sourceLanguageIndex}}" bindchange="handleSourceLanguageChange">
+          <view class="picker">{{sourceLanguages[sourceLanguageIndex].label}}</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <view class="field-label">目标语言</view>
+        <picker mode="selector" range="{{targetLanguages}}" range-key="label" value="{{targetLanguageIndex}}" bindchange="handleTargetLanguageChange">
+          <view class="picker">{{targetLanguages[targetLanguageIndex].label}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">翻译场景</view>
+      <picker mode="selector" range="{{scenes}}" range-key="label" value="{{sceneIndex}}" bindchange="handleSceneChange">
+        <view class="picker">{{scenes[sceneIndex].label}}</view>
+      </picker>
+    </view>
+
+    <block wx:if="{{mode === 'text'}}">
+      <view class="field">
+        <view class="field-label">输入内容</view>
+        <textarea
+          class="textarea"
+          placeholder="输入中文或外语内容，比如：请问这趟列车到机场吗？"
+          value="{{textInput}}"
+          bindinput="handleTextInput"
+        />
+      </view>
+
+      <view class="quick-row">
+        <view class="quick-chip" data-text="你好，请问附近有地铁站吗？" bindtap="handleUsePhrase">附近有地铁站吗？</view>
+        <view class="quick-chip" data-text="请帮我改签明天早上的航班。" bindtap="handleUsePhrase">改签航班</view>
+        <view class="quick-chip" data-text="我们希望下周安排一次线上会议。" bindtap="handleUsePhrase">安排线上会议</view>
+      </view>
+    </block>
+
+    <block wx:if="{{mode === 'image'}}">
+      <view class="upload-box" bindtap="handleChooseImage">
+        <view class="upload-title">上传图片或直接拍照</view>
+        <view class="upload-desc">适合翻译菜单、路牌、通知、聊天截图和商品说明。</view>
+        <view class="upload-desc">{{imagePath ? imageName : '点击这里选择图片'}}</view>
+      </view>
+      <image wx:if="{{imagePath}}" class="preview" src="{{imagePath}}" mode="widthFix" />
+    </block>
+
+    <view class="field">
+      <view class="field-label">MiMo API Key（可选）</view>
+      <input
+        class="input"
+        password="{{true}}"
+        placeholder="如果后端已配置环境变量，可以留空"
+        value="{{apiKey}}"
+        bindinput="handleApiKeyInput"
+      />
+    </view>
+
+    <view class="button-row">
+      <view class="primary-button" bindtap="handleTranslate">{{loading ? loadingText : actionText}}</view>
+      <view class="ghost-button" bindtap="handleClearHistory">清空历史</view>
+    </view>
+
+    <view class="status">{{statusText}}</view>
+  </view>
+
+  <view wx:if="{{result}}" class="card">
+    <view class="section-head">
+      <view>
+        <view class="section-tag">Result</view>
+        <view class="section-title">翻译结果</view>
+      </view>
+      <view class="pill">{{resultModeLabel}}</view>
+    </view>
+
+    <view class="meta-grid">
+      <view class="meta-card">
+        <view class="meta-label">识别语言</view>
+        <view class="meta-value">{{result.result.detected_source_language.name}}</view>
+      </view>
+      <view class="meta-card">
+        <view class="meta-label">目标语言</view>
+        <view class="meta-value">{{result.result.target_language.name}}</view>
+      </view>
+      <view class="meta-card">
+        <view class="meta-label">可信度</view>
+        <view class="meta-value">{{result.result.confidence}}</view>
+      </view>
+      <view class="meta-card">
+        <view class="meta-label">耗时</view>
+        <view class="meta-value">{{durationText}}</view>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-title">{{mode === 'image' ? '识别原文' : '原文'}}</view>
+      <view class="panel-text muted-text">{{result.result.recognized_text}}</view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-title">主翻译</view>
+      <view class="panel-text">{{result.result.translation}}</view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-title">AI 意思解释</view>
+      <view class="panel-text muted-text">{{result.result.meaning_in_chinese}}</view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-title">语气判断</view>
+      <view class="panel-text muted-text">{{result.result.tone}}</view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-title">歧义提醒</view>
+      <view class="list">
+        <view class="list-item" wx:for="{{ambiguityItems}}" wx:key="*this">• {{item}}</view>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-title">候选表达</view>
+      <view class="list">
+        <view class="list-item" wx:for="{{alternativeItems}}" wx:key="*this">• {{item}}</view>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-title">使用说明</view>
+      <view class="list">
+        <view class="list-item" wx:for="{{usageItems}}" wx:key="*this">• {{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-head">
+      <view>
+        <view class="section-tag">History</view>
+        <view class="section-title">最近翻译</view>
+      </view>
+    </view>
+
+    <view wx:if="{{!history.length}}" class="status">还没有历史记录，翻译后会自动保存在小程序本地。</view>
+
+    <view wx:for="{{history}}" wx:key="createdAt" class="history-card">
+      <view class="history-topline">
+        <view>{{item.modeLabel}}</view>
+        <view>{{item.createdAt}}</view>
+      </view>
+      <view class="history-source">{{item.sourceLanguage}} → {{item.targetLanguage}} | {{item.sourceText}}</view>
+      <view class="history-target">{{item.translatedText}}</view>
+    </view>
+  </view>
+</view>

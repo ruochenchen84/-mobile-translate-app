@@ -1,0 +1,32 @@
+=== 手机翻译 App 输出结果 ===
+生成时间：2026-04-21 15:24:13
+请求编号：20260421152413
+调用模型：mimo-v2-flash
+耗时：2.27 秒
+
+【翻译请求】
+源语言：auto
+目标语言：en
+场景：general
+原文：??
+
+【翻译结果】
+识别语言：简体中文
+目标语言：英语
+翻译内容：What is this?
+读音提示：无
+可信度：high
+
+【候选表达】
+1. What's this?
+2. What is that?
+3. What is this thing?
+
+【使用说明】
+1. 用于询问未知或新出现的事物，语气中性。
+2. 适用于日常对话或正式场合。
+3. 可根据上下文调整指代对象（this/that）。
+
+【输出文件】
+TXT：C:\Users\路明非\Desktop\codex1\mobile-translate-app\outputs\translation_result_20260421152413.txt
+JSON：C:\Users\路明非\Desktop\codex1\mobile-translate-app\outputs\translation_result_20260421152413.json

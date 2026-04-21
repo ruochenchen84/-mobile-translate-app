@@ -1,0 +1,19 @@
+{
+  "appid": "touristappid",
+  "projectname": "pocket-translate-miniapp",
+  "description": "口袋译桥微信小程序",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmManually": false,
+    "ignoreUploadUnusedFiles": true
+  },
+  "libVersion": "trial",
+  "condition": {}
+}

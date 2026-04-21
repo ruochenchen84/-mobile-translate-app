@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "口袋译桥",
+    "navigationBarBackgroundColor": "#07131f",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#07131f",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

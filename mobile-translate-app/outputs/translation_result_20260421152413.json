@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "generated_at": "2026-04-21 15:24:13",
+    "model": "mimo-v2-flash",
+    "request_id": "20260421152413",
+    "duration_seconds": 2.273036,
+    "output_files": {
+      "txt": "C:\\Users\\路明非\\Desktop\\codex1\\mobile-translate-app\\outputs\\translation_result_20260421152413.txt",
+      "json": "C:\\Users\\路明非\\Desktop\\codex1\\mobile-translate-app\\outputs\\translation_result_20260421152413.json"
+    }
+  },
+  "request": {
+    "text": "??",
+    "source_language": "auto",
+    "target_language": "en",
+    "scene": "general"
+  },
+  "result": {
+    "detected_source_language": {
+      "code": "zh-CN",
+      "name": "简体中文"
+    },
+    "target_language": {
+      "code": "en",
+      "name": "英语"
+    },
+    "translation": "What is this?",
+    "romanization": "",
+    "alternatives": [
+      "What's this?",
+      "What is that?",
+      "What is this thing?"
+    ],
+    "usage_notes": [
+      "用于询问未知或新出现的事物，语气中性。",
+      "适用于日常对话或正式场合。",
+      "可根据上下文调整指代对象（this/that）。"
+    ],
+    "confidence": "high"
+  }
+}

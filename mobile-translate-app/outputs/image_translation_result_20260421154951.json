@@ -1,0 +1,48 @@
+{
+  "mode": "image",
+  "metadata": {
+    "generated_at": "2026-04-21 15:49:51",
+    "model": "mimo-v2-omni",
+    "request_id": "20260421154951",
+    "duration_seconds": 4.731476,
+    "output_files": {
+      "txt": "C:\\Users\\路明非\\Desktop\\codex1\\mobile-translate-app\\outputs\\image_translation_result_20260421154951.txt",
+      "json": "C:\\Users\\路明非\\Desktop\\codex1\\mobile-translate-app\\outputs\\image_translation_result_20260421154951.json"
+    }
+  },
+  "request": {
+    "mode": "image",
+    "filename": "ocr_test.png",
+    "mime_type": "image/png",
+    "source_language": "auto",
+    "target_language": "zh-CN",
+    "scene": "travel"
+  },
+  "result": {
+    "detected_source_language": {
+      "code": "en",
+      "name": "英语"
+    },
+    "target_language": {
+      "code": "zh-CN",
+      "name": "简体中文"
+    },
+    "recognized_text": "Where is gate A12? Boarding starts at 7:30 PM",
+    "translation": "A12登机口在哪里？晚上7:30开始登机。",
+    "meaning_in_chinese": "询问A12登机口的具体位置，并告知该航班的登机时间是晚上7点30分。",
+    "tone": "询问与告知",
+    "romanization": "",
+    "alternatives": [
+      "请问A12登机口怎么走？登机时间是晚上7点半。",
+      "A12登机口在哪儿？晚上7:30开始登机。",
+      "我想找A12登机口，晚上7点30分开始登机。"
+    ],
+    "usage_notes": [
+      "这是机场常见的询问和告知组合句，语气直接、信息明确。",
+      "“Boarding starts at...” 是告知登机开始时间的标准说法。",
+      "在旅行场景中，这种表达既礼貌又高效，适合向机场工作人员或路人询问。"
+    ],
+    "ambiguity_alerts": [],
+    "confidence": "high"
+  }
+}

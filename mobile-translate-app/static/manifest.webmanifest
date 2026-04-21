@@ -1,0 +1,17 @@
+{
+  "name": "口袋译桥",
+  "short_name": "口袋译桥",
+  "description": "手机优先的国内外语言翻译应用，支持自动识别、场景翻译和本地历史记录。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07131f",
+  "theme_color": "#09141f",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#09141f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>口袋译桥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="{{ url_for('manifest') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body
+  data-sample-text='{{ sample_text_translation | tojson }}'
+  data-sample-image='{{ sample_image_translation | tojson }}'
+>
+  <div class="backdrop backdrop-one"></div>
+  <div class="backdrop backdrop-two"></div>
+
+  <main class="app-shell">
+    <section class="hero-card reveal">
+      <div class="hero-topline">
+        <span class="brand-pill">AI Semantic Translation</span>
+        <span class="brand-status">手机优先</span>
+      </div>
+      <h1>口袋译桥</h1>
+      <p class="hero-copy">
+        不只翻字面，更帮你翻“意思”。支持文字翻译、拍照翻译、语义解释、歧义提醒和多场景语气调整，
+        让你在国内外沟通时更容易听懂、说对、看明白。
+      </p>
+      <div class="hero-badges">
+        <span>AI 语义翻译</span>
+        <span>拍照识图</span>
+        <span>菜单路牌说明书</span>
+        <span>旅行商务社交</span>
+      </div>
+    </section>
+
+    <section class="translator-card reveal">
+      <div class="card-head">
+        <div>
+          <span class="section-tag">Translate</span>
+          <h2>实时翻译</h2>
+        </div>
+        <button id="load-demo" class="subtle-button" type="button">示例</button>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="翻译模式">
+        <button id="text-mode-button" class="mode-button is-active" type="button" data-mode="text">文字翻译</button>
+        <button id="image-mode-button" class="mode-button" type="button" data-mode="image">拍照翻译</button>
+      </div>
+
+      <div class="language-toolbar">
+        <label class="field compact">
+          <span>源语言</span>
+          <select id="source-language" name="source_language">
+            {% for item in languages %}
+            <option value="{{ item.code }}" {% if item.code == 'auto' %}selected{% endif %}>
+              {{ item.label }} / {{ item.native }}
+            </option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <button id="swap-language" class="swap-button" type="button" aria-label="交换语言">
+          ⇄
+        </button>
+
+        <label class="field compact">
+          <span>目标语言</span>
+          <select id="target-language" name="target_language">
+            {% for item in languages if item.code != 'auto' %}
+            <option value="{{ item.code }}" {% if item.code == 'en' %}selected{% endif %}>
+              {{ item.label }} / {{ item.native }}
+            </option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      <div class="quick-languages">
+        <button class="chip-button is-active" type="button" data-target="en">英语</button>
+        <button class="chip-button" type="button" data-target="ja">日语</button>
+        <button class="chip-button" type="button" data-target="ko">韩语</button>
+        <button class="chip-button" type="button" data-target="fr">法语</button>
+        <button class="chip-button" type="button" data-target="es">西语</button>
+      </div>
+
+      <label class="field">
+        <span>翻译场景</span>
+        <select id="scene" name="scene">
+          {% for item in scenes %}
+          <option value="{{ item.id }}">{{ item.label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <section id="text-mode-panel" class="mode-panel">
+        <label class="field">
+          <span>输入内容</span>
+          <textarea id="source-text" name="text" rows="7" placeholder="输入中文或外语内容，比如：请问这趟列车到机场吗？"></textarea>
+        </label>
+
+        <div class="quick-phrases">
+          <button class="phrase-chip" type="button" data-text="你好，请问附近有地铁站吗？">附近有地铁站吗？</button>
+          <button class="phrase-chip" type="button" data-text="请帮我改签明天早上的航班。">改签航班</button>
+          <button class="phrase-chip" type="button" data-text="我们希望下周安排一次线上会议。">安排线上会议</button>
+        </div>
+      </section>
+
+      <section id="image-mode-panel" class="mode-panel hidden">
+        <label for="image-input" class="upload-zone">
+          <input id="image-input" class="upload-input" type="file" accept="image/*" capture="environment">
+          <div class="upload-copy">
+            <strong>上传图片或直接拍照</strong>
+            <p>适合翻译菜单、路牌、通知、聊天截图、商品说明和说明书内容。</p>
+            <span>建议保持画面清晰、文字完整，优先选择 JPG / PNG / WebP。</span>
+          </div>
+        </label>
+
+        <div id="image-preview-wrap" class="image-preview-wrap hidden">
+          <img id="image-preview" class="image-preview" alt="待翻译图片预览">
+        </div>
+      </section>
+
+      <details class="advanced-panel">
+        <summary>高级设置</summary>
+        <label class="field">
+          <span>MiMo API Key</span>
+          <input id="api-key" name="api_key" type="password" placeholder="未配置环境变量时，可在这里临时输入">
+        </label>
+      </details>
+
+      <div class="action-row">
+        <button id="primary-action" class="primary-button" type="button">开始 AI 翻译</button>
+        <button id="copy-source" class="ghost-button" type="button">复制原文</button>
+        <button id="clear-image" class="ghost-button hidden" type="button">移除图片</button>
+      </div>
+
+      <p id="status-text" class="status-text">
+        文字模式会给出“意思解释”和“歧义提醒”，拍照模式会先识别图片文字再做语义翻译。
+      </p>
+    </section>
+
+    <section id="result-card" class="result-card reveal hidden">
+      <div class="card-head">
+        <div>
+          <span class="section-tag">Result</span>
+          <h2>翻译结果</h2>
+        </div>
+        <div class="result-pills">
+          <div class="meta-pill" id="mode-pill">模式：-</div>
+          <div class="meta-pill" id="confidence-pill">可信度：-</div>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span>识别语言</span>
+          <strong id="detected-language">-</strong>
+        </div>
+        <div class="meta-item">
+          <span>目标语言</span>
+          <strong id="result-language">-</strong>
+        </div>
+        <div class="meta-item">
+          <span>耗时</span>
+          <strong id="result-duration">-</strong>
+        </div>
+      </div>
+
+      <section class="result-panel">
+        <div class="panel-title-row">
+          <h3 id="recognized-title">原文</h3>
+          <button id="copy-recognized" class="tiny-button" type="button">复制</button>
+        </div>
+        <p id="recognized-text" class="muted-text"></p>
+      </section>
+
+      <section class="result-panel primary-panel">
+        <div class="panel-title-row">
+          <h3>主翻译</h3>
+          <button id="copy-result" class="tiny-button" type="button">复制</button>
+        </div>
+        <p id="translated-text" class="translated-text"></p>
+      </section>
+
+      <section class="result-panel">
+        <div class="panel-title-row">
+          <h3>AI 意思解释</h3>
+        </div>
+        <p id="meaning-text" class="muted-text"></p>
+      </section>
+
+      <section class="result-panel">
+        <div class="panel-title-row">
+          <h3>语气判断</h3>
+        </div>
+        <p id="tone-text" class="muted-text"></p>
+      </section>
+
+      <section id="romanization-panel" class="result-panel hidden">
+        <div class="panel-title-row">
+          <h3>读音提示</h3>
+        </div>
+        <p id="romanization-text" class="muted-text"></p>
+      </section>
+
+      <section class="result-panel">
+        <div class="panel-title-row">
+          <h3>易混提醒</h3>
+        </div>
+        <ul id="ambiguity-list" class="result-list"></ul>
+      </section>
+
+      <section class="result-panel">
+        <div class="panel-title-row">
+          <h3>候选表达</h3>
+        </div>
+        <ul id="alternatives-list" class="result-list"></ul>
+      </section>
+
+      <section class="result-panel">
+        <div class="panel-title-row">
+          <h3>使用说明</h3>
+        </div>
+        <ul id="notes-list" class="result-list"></ul>
+      </section>
+    </section>
+
+    <section class="history-card reveal">
+      <div class="card-head">
+        <div>
+          <span class="section-tag">History</span>
+          <h2>最近翻译</h2>
+        </div>
+        <button id="clear-history" class="subtle-button" type="button">清空</button>
+      </div>
+      <div id="history-empty" class="empty-state">还没有历史记录，翻译后会自动保存在本地浏览器。</div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

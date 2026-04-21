@@ -1,0 +1,39 @@
+=== 口袋译桥输出结果 ===
+生成时间：2026-04-21 15:37:24
+请求编号：20260421153724
+调用模型：mimo-v2-omni
+耗时：4.61 秒
+翻译模式：图片翻译
+
+【翻译请求】
+源语言：auto
+目标语言：zh-CN
+场景：travel
+文件名：ocr_test.png
+文件类型：image/png
+
+【识别与翻译】
+识别语言：英语
+目标语言：简体中文
+识别原文：Where is gate A12? Boarding starts at 7:30 PM
+主翻译：A12登机口在哪里？登机时间为晚上7:30。
+中文释义：询问A12登机口的具体位置，并告知登机将在晚上7点30分开始。
+语气判断：询问与告知
+读音提示：无
+可信度：high
+
+【候选表达】
+1. 请问A12登机口在哪儿？晚上7点半开始登机。
+2. A12登机口怎么走？登机时间是晚上7:30。
+
+【使用说明】
+1. 这是机场场景中常见的询问和告知信息的组合。
+2. 语气直接，适合旅客向工作人员或同伴询问。
+3. “Boarding starts at” 通常指开始登机的时间，而非截止时间。
+
+【歧义提醒】
+1. 未发现明显歧义。
+
+【输出文件】
+TXT：C:\Users\路明非\Desktop\codex1\mobile-translate-app\outputs\image_translation_result_20260421153724.txt
+JSON：C:\Users\路明非\Desktop\codex1\mobile-translate-app\outputs\image_translation_result_20260421153724.json
